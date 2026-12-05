@@ -1,0 +1,166 @@
+import Link from "next/link";
+import { EMAIL, PHONES, LINKEDIN } from "../site";
+import "./team.css";
+
+export const metadata = {
+  title: "Meet our team | SpiritWolf Technologies",
+  description: "The people behind SpiritWolf Technologies.",
+};
+
+// The first person is shown as the featured leader; everyone after is shown in a grid.
+// photo: put an image in /public/team and use e.g. "/team/jane.jpg" (null shows initials).
+// bio: an array of paragraphs.
+const team = [
+  {
+    name: "Sagnik Dutta",
+    role: "Founder & Chief Executive Officer (CEO)",
+    photo: "/team/sagnik-dutta.jpg",
+    bio: [
+      "Leads corporate strategy, business development and execution. A business strategist focused on building scalable ventures and turning complex market challenges into sustainable opportunities.",
+    ],
+  },
+  {
+    name: "Meet Shah",
+    role: "Technical Co-Founder and Product Engineer",
+    photo: "/team/meet-shah.jpg",
+    bio: [
+      "Leads product engineering, architecture and technical strategy. Focused on building scalable products that turn market challenges into technology-led opportunities.",
+    ],
+  },
+  {
+    name: "Sai Prasad",
+    role: "Technical Co-Founder & Chief Technology Officer (CTO)",
+    photo: "/team/sai-prasad.jpg",
+    bio: [
+      "Leads technical vision, product engineering and technology strategy as CTO. Works across full-stack development, AI solutions and system architecture to build products that are scalable and reliable.",
+    ],
+  },
+  {
+    name: "M. Niranjan Reddy",
+    role: "Chief Operating Officer (COO)",
+    photo: "/team/niranjan-reddy.jpg",
+    bio: [
+      "Drives day-to-day operations, execution and customer success. A problem solver across software engineering, data analytics and operations.",
+    ],
+  },
+  {
+    name: "Ruth", // add her surname here if you want it shown
+    role: "Strategy and Business Analysis Associate",
+    photo: "/team/ruth.jpg",
+    bio: [
+      "Supports strategic decisions through competitor research, market analysis and industry trends, and turns findings into clear recommendations and reports.",
+    ],
+  },
+  {
+    name: "Harshit Sai S",
+    role: "AI/ML Engineer",
+    photo: "/team/harshit-sai-s.jpg",
+    bio: [
+      "AI/ML engineer and Computer Science student at Nitte Meenakshi Institute of Technology, building AI-powered applications.",
+    ],
+  },
+  // Add more people here:
+  // { name: "Full Name", role: "Role title", photo: "/team/name.jpg", bio: ["Short bio."] },
+];
+
+const initials = (name) =>
+  name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+
+function Avatar({ m, large }) {
+  return (
+    <div className={large ? "avatar lg" : "avatar"}>
+      {m.photo ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={m.photo} alt={`Portrait of ${m.name}`} />
+      ) : (
+        <span aria-hidden="true">{initials(m.name)}</span>
+      )}
+    </div>
+  );
+}
+
+export default function Team() {
+  const [lead, ...others] = team;
+  return (
+    <>
+      <header className="hero">
+        <div className="wrap">
+          <nav aria-label="Main">
+            <Link className="brand" href="/">
+              <img className="brand-mark" src="/mark-light.png" alt="" />
+              SpiritWolf Technologies
+            </Link>
+            <ul>
+              <li><Link href="/#about">About</Link></li>
+              <li><Link href="/atlas">Atlas</Link></li>
+              <li><Link href="/team">Team</Link></li>
+              <li><Link href="/#contact">Contact</Link></li>
+            </ul>
+          </nav>
+          <div className="team-hero">
+            <h1>Meet our team.</h1>
+            <p>
+              The people behind SpiritWolf Technologies, building intelligent solutions with
+              practical intelligence and purposeful execution.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section>
+          <div className="wrap">
+            <article className="founder">
+              <Avatar m={lead} large />
+              <div>
+                <h2>{lead.name}</h2>
+                <p className="role">{lead.role}</p>
+                {lead.bio.map((p, i) => (
+                  <p className="bio" key={i}>{p}</p>
+                ))}
+              </div>
+            </article>
+
+            {others.length > 0 && (
+              <ul className="team">
+                {others.map((m, i) => (
+                  <li key={i}>
+                    <Avatar m={m} />
+                    <h3>{m.name}</h3>
+                    <p className="role">{m.role}</p>
+                    {m.bio.map((p, j) => (
+                      <p className="bio" key={j}>{p}</p>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+
+        <section className="contact" id="contact">
+          <div className="wrap">
+            <h2>Want to work with the pack?</h2>
+            <p>Whether you have a project, an idea or want to join us, we would like to hear from you.</p>
+            <div className="contact-lines">
+              <a className="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              {PHONES.map(([label, tel]) => (
+                <a className="mail" key={tel} href={`tel:${tel}`}>{label}</a>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="wrap">
+          <span>© {new Date().getFullYear()} SpiritWolf Technologies. All rights reserved.</span>
+          <div className="footer-links">
+            <Link href="/">Back to main site</Link>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="SpiritWolf Technologies on LinkedIn">LinkedIn</a>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
